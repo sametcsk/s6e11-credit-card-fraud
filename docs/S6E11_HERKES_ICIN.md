@@ -1,6 +1,6 @@
 # Kredi Kartı Dolandırıcılığını Tahmin Etme Yarışması — Hiç Bilmeyenler İçin
 
-Bu dosya, makine öğrenmesi hakkında hiçbir şey bilmeyen birinin okuyup anlayabilmesi için yazıldı. Her terim, ilk geçtiği yerde günlük hayattan bir örnekle anlatılıyor. Teknik ayrıntılar isteyen için [S6E11_PROJE_HIKAYESI.md](S6E11_PROJE_HIKAYESI.md) dosyası var.
+Bu dosya, makine öğrenmesi hakkında hiçbir şey bilmeyen birinin okuyup anlayabilmesi için yazıldı. Her terim, ilk geçtiği yerde günlük hayattan bir örnekle anlatılıyor.
 
 ---
 

@@ -68,7 +68,6 @@ README.md, README.tr.md   this file in English and Turkish
 CREDITS.md                the people whose public work I used
 docs/
   S6E11_HERKES_ICIN.md      the whole project explained for non-specialists (Turkish)
-  S6E11_PROJE_HIKAYESI.md   detailed write-up with a glossary of every metric (Turkish)
   progress.md               experiment log, 89 rows
   discoveries.md            findings about the data and models
   closed_ideas.md           ideas I tried and dropped

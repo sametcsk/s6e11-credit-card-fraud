@@ -68,7 +68,6 @@ README.md, README.tr.md   bu dosyanın İngilizce ve Türkçe hali
 CREDITS.md                kullandığım public çalışmaların sahipleri
 docs/
   S6E11_HERKES_ICIN.md      projenin tamamı, konuya yabancı biri için (Türkçe)
-  S6E11_PROJE_HIKAYESI.md   her metriğin sözlüğüyle ayrıntılı anlatım (Türkçe)
   progress.md               deney günlüğü, 89 satır
   discoveries.md            veri ve modellerle ilgili bulgular
   closed_ideas.md           denediğim ve bıraktığım fikirler
