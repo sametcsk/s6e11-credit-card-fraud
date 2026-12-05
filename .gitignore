@@ -1,0 +1,21 @@
+# Competition data and large prediction arrays (not redistributable / too big)
+data/
+oof/
+preds/
+submissions/
+*.npz
+*.npy
+!folds/*.npy
+
+# Secrets and local config
+.env
+kaggle.json
+.kaggle/
+*.key
+
+# Python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/

@@ -1,0 +1,6 @@
+{
+  "title": "S6E11 own OOF members (58 models)",
+  "id": "sametsssx/s6e11-own-oof-members",
+  "licenses": [{"name": "CC0-1.0"}],
+  "description": "Out-of-fold and test predictions of 58 models (LightGBM / XGBoost / CatBoost / GLM / ResNet / TabM / distillation) for Kaggle Playground Series S6E11 (credit card fraud). Folds: StratifiedKFold(5, shuffle=True, random_state=42) on is_fraud (folds.npy). Files: oof_<name>.npy (699,960 train rows, train.csv order) and test_<name>.npy (299,984 test rows, test.csv order), float32; manifest.csv lists OOF AUC. Used in the notebook 'S6E11 | Honest Stack: 312 OOFs + Zero-Fraud Zones'."
+}

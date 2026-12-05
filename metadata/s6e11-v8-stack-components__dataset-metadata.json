@@ -1,0 +1,10 @@
+{
+  "title": "S6E11 v8 stack components (OOF + test)",
+  "id": "sametsssx/s6e11-v8-stack-components",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "subtitle": "Saved stacker outputs to reproduce the v8 honest stack (CV 0.9528, LB 0.95339)"
+}
