@@ -8,6 +8,30 @@ Public leaderboard'da 722. sıradaydım. Private skorlar açıklanınca yaklaş�
 
 Repoyu biraz da yarışma sonrası bir post-mortem olarak hazırladım, o yüzden hatalarım da içinde.
 
+## Benim katkım
+
+Final skorun büyük bir kısmı başkalarının public tahminlerini stack'lemekten geldi, onları [CREDITS.md](CREDITS.md) içinde yazdım. Benim kısmım şunlar:
+
+- Sentetik verinin GPT-2 tarzı bir üreticinin çıktısına benzediğini fark edip bundan 27 token-part target encoding feature'ı çıkarmak (`src/features_token27.py`). Bulduğum en büyük tek kazanç bu oldu: public'te +0.0016, private'ta da tuttu.
+- Stack'lemeden önce her public member'ı fold başına AUC fingerprint'iyle fold split'e karşı kontrol etmek (`src/35_build_pool_v4.py`) ve doğrulayamadıklarımı atmak.
+- Kendi pipeline'ımı leak için denetlemek ve "leak yok" demek yerine ablation'larla ölçmek (`src/50_v8_distill_ablation.py`, `src/51_v8_leak_checks.py`).
+
+## Nereden başlamalı
+
+63 script var ve yazdığım sıraya göre kabaca numaralı. Sadece birkaçına bakacaksanız:
+
+| Dosya | Ne yapıyor |
+|---|---|
+| `src/00_make_folds.py` | Her yerde kullandığım sabit 5-fold split'i oluşturuyor |
+| `src/features_token27.py` | 27 GPT-2 number-token feature'ı |
+| `src/08_fe_round4_token_parts.py` | Bu feature'ların ilk işe yaradığı deney |
+| `src/35_build_pool_v4.py` | Member havuzunu kuruyor ve her member'ın fold fingerprint'ini kontrol ediyor |
+| `src/32_stack_final.py` | 312 member'lık logistic regression stack ve zero-fraud zones |
+| `src/43_clean_nested_distill.py` | Fold içinde yapılan distillation |
+| `src/51_v8_leak_checks.py` | Ablation ile leak kontrolü |
+
+Script'lerdeki yorumların ve docstring'lerin çoğu Türkçe.
+
 ## Görev ve sonuç
 
 Train'de 700 bin kart işlemi var ve bunların %1,67'si fraud. Test 300 bin satır. Kaggle testin %20'sini yarışma sırasında gösteriyor (public), kalan %80'ini sona kadar gizli tutuyor (private).
@@ -65,10 +89,11 @@ Tam liste [`docs/closed_ideas.md`](docs/closed_ideas.md) ve [`docs/progress.md`]
 
 ```
 README.md, README.tr.md   bu dosyanın İngilizce ve Türkçe hali
+requirements.txt          Python paketleri
 CREDITS.md                kullandığım public çalışmaların sahipleri
 docs/
   S6E11_HERKES_ICIN.md      projenin tamamı, konuya yabancı biri için (Türkçe)
-  progress.md               deney günlüğü, 89 satır
+  progress.md               ham deney günlüğü, 89 satır (Türkçe, düzenlenmemiş)
   discoveries.md            veri ve modellerle ilgili bulgular
   closed_ideas.md           denediğim ve bıraktığım fikirler
   playbook.md               çalışma kurallarım
@@ -87,7 +112,7 @@ Yarışma verisi, OOF ve test tahmin dosyalarım ve submission dosyaları repoda
 ## Çalıştırmak için
 
 1. Veriyi [yarışma sayfasından](https://www.kaggle.com/competitions/playground-series-s6e11) indirip `data/` klasörüne koyun.
-2. numpy, pandas, scikit-learn, lightgbm, xgboost, catboost ve torch kurun.
+2. `requirements.txt` içindekileri kurun (torch ve optuna sadece sinir ağı ve tuning script'leri için gerekli).
 3. İlgilendiğiniz script'leri repo kökünden çalıştırın. `src/utils.py`, `src/` ile yan yana `data/`, `folds/`, `oof/`, `preds/` ve `submissions/` klasörlerini bekliyor.
 4. Stack aşaması için [CREDITS.md](CREDITS.md) içinde listelenen public OOF dataset'lerini indirin.
 

@@ -1,0 +1,21 @@
+# Core packages used by most scripts in src/
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+xgboost
+catboost
+
+# Only needed for specific scripts
+torch        # 12_model_nn_pytorch.py, 36, 37 and the Colab notebooks
+optuna       # 20_step7_optuna_hpo_lgb_xgb.py
+pytabkit     # RealMLP and TabM in the Colab notebooks
+transformers # GPT-2 attempts (colab5_gpt2_anywhere.py and Colab notebook 4)
+matplotlib   # plots in the Kaggle notebook sources
+
+# Versions I ran locally (Python 3.14):
+# numpy 2.5.0, pandas 2.3.3, scipy 1.17.0, scikit-learn 1.8.0, lightgbm 4.7.0,
+# xgboost 3.4.1, catboost 1.2.10, torch 2.11.0, optuna 5.1.0, pytabkit 1.8.0,
+# transformers 5.12.1, matplotlib 3.11.0
+# The Colab notebooks ran on Colab's own environment, so versions there may differ.

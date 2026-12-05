@@ -8,6 +8,30 @@ On the public leaderboard I was 722nd, so I moved up about 360 places when the p
 
 I'm treating this repo partly as a post-mortem, so the mistakes are in here too.
 
+## What I contributed
+
+A big part of the final score comes from stacking other people's public predictions, and I credit them in [CREDITS.md](CREDITS.md). The parts that are mine:
+
+- Noticing that the synthetic data looks like the output of a GPT-2 style generator, and building 27 token-part target-encoding features from that (`src/features_token27.py`). It was my biggest single gain, +0.0016 on public, and it held on private.
+- Checking every public member against the fold split with a per-fold AUC fingerprint before stacking it (`src/35_build_pool_v4.py`), and dropping the ones I couldn't verify.
+- Auditing my own pipeline for leaks and measuring them with ablations, instead of just saying "no leak" (`src/50_v8_distill_ablation.py`, `src/51_v8_leak_checks.py`).
+
+## Start here
+
+There are 63 scripts, numbered roughly in the order I wrote them. If you only open a few:
+
+| File | What it does |
+|---|---|
+| `src/00_make_folds.py` | Creates the fixed 5-fold split used everywhere |
+| `src/features_token27.py` | The 27 GPT-2 number-token features |
+| `src/08_fe_round4_token_parts.py` | The experiment where they first helped |
+| `src/35_build_pool_v4.py` | Builds the member pool and checks each member's fold fingerprint |
+| `src/32_stack_final.py` | The 312-member logistic regression stack with zero-fraud zones |
+| `src/43_clean_nested_distill.py` | Distillation done inside the folds |
+| `src/51_v8_leak_checks.py` | The leak check by ablation |
+
+Most comments and docstrings in the scripts are in Turkish.
+
 ## The task and the result
 
 The training set has 700k card transactions, 1.67% of them fraud. The test set has 300k rows. Kaggle scores 20% of the test set live (public) and keeps the other 80% hidden until the end (private).
@@ -65,10 +89,11 @@ I would pick one plain, heavily regularised submission as one of my two finals, 
 
 ```
 README.md, README.tr.md   this file in English and Turkish
+requirements.txt          Python packages
 CREDITS.md                the people whose public work I used
 docs/
   S6E11_HERKES_ICIN.md      the whole project explained for non-specialists (Turkish)
-  progress.md               experiment log, 89 rows
+  progress.md               raw experiment log, 89 rows (Turkish, unedited)
   discoveries.md            findings about the data and models
   closed_ideas.md           ideas I tried and dropped
   playbook.md               my working rules
@@ -87,7 +112,7 @@ The competition data, my OOF and test prediction arrays, and the submission file
 ## Reproducing
 
 1. Download the data from the [competition page](https://www.kaggle.com/competitions/playground-series-s6e11) into `data/`.
-2. Install numpy, pandas, scikit-learn, lightgbm, xgboost, catboost and torch.
+2. Install the packages in `requirements.txt` (torch and optuna are only needed for the neural-net and tuning scripts).
 3. Run the scripts you care about from the repo root. `src/utils.py` expects `data/`, `folds/`, `oof/`, `preds/` and `submissions/` next to `src/`.
 4. For the stacking phase, download the public OOF datasets listed in [CREDITS.md](CREDITS.md).
 

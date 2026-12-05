@@ -1,5 +1,8 @@
 # Progress — Deney Günlüğü
 
+> Ham çalışma günlüğü: yarışma sırasında, o anki notlarla yazıldı ve sonradan düzenlenmedi. Dil ve vurgular o günkü hâliyle duruyor. Temiz özet için README'ye bakın.
+> Raw working log, written during the competition and not edited afterwards. Tone and emphasis are as they were at the time. See the README for the clean summary.
+
 > Kural: Her deney tek bir şey değiştirir. Seed gürültü bandımız = **0.000218** (`std = 0.000082`).
 
 | # | Tarih | Deney / Dosya Adı | Değişiklik (Hipotez) | 5-Fold CV (AUC) | CV AP | Public LB | Karar |
